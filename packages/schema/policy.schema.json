@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guardline.dev/schemas/policy.v1.json",
+  "title": "Guardline Policy (guardline.yml)",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "include": { "type": "array", "items": { "type": "string" } },
+        "exclude": { "type": "array", "items": { "type": "string" } },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "dependency_cone_depth": { "type": "integer", "minimum": 0, "maximum": 5 }
+      }
+    },
+    "severity_gate": {
+      "type": "object",
+      "properties": {
+        "block_on": { "type": "array", "items": { "type": "string" } },
+        "warn_on": { "type": "array", "items": { "type": "string" } },
+        "only_new_findings": { "type": "boolean" },
+        "require_verified_fix_for": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "autofix": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "mode": { "type": "string", "enum": ["suggest", "pr", "off"] },
+        "max_changed_lines": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "ai_review": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "provider": { "type": "string", "enum": ["managed", "byok"] },
+        "send_code_to_llm": { "type": "string", "enum": ["none", "minimal", "full"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+version: 1
+
+scope:
+  include:
+    - "apps/**"
+    - "engine/**"
+    - "providers/**"
+    - "extensions/**"
+    - "infra/**"
+  exclude:
+    - "**/node_modules/**"
+    - "**/.next/**"
+    - "**/__pycache__/**"
+    - "**/dist/**"
+  languages: [go, python, typescript]
+  dependency_cone_depth: 2
+
+scans:
+  on_pr: [secrets, sast, deps, iac, ai-supply-chain]
+  on_push_default: [sast, deps, secrets]
+  scheduled:
+    cron: "0 2 * * *"
+    checks: [deep-sast, container, full-deps]
+  manual: all
+
+severity_gate:
+  block_on: [critical, high]
+  warn_on: [medium]
+  only_new_findings: true
+  require_verified_fix_for: []
+
+secrets:
+  block: true
+  verify_liveness: false
+
+autofix:
+  enabled: true
+  mode: suggest
+  allowed_types: [deterministic, dependency-bump]
+  max_changed_lines: 40
+  protected_paths: ["packages/schema/db/migrations/**", "apps/mgmt/auth_service/**", ".github/workflows/**"]
+
+ai_review:
+  enabled: true
+  provider: managed
+  send_code_to_llm: minimal
+
+agents:
+  post_agent_scan: true
+  block_commit_on: [critical]

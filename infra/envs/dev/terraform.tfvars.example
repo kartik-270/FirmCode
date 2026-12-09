@@ -1,0 +1,7 @@
+aws_region            = "us-east-1"
+name_prefix           = "guardline-dev"
+artifacts_bucket_name = "guardline-dev-artifacts-replace-me"
+db_master_password    = "replace-with-strong-password"
+ec2_instance_type     = "t3.micro"
+rds_instance_class    = "db.t3.micro"
+budget_alert_emails   = ["you@example.com"]

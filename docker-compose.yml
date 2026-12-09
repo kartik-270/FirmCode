@@ -1,0 +1,140 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: guardline
+      POSTGRES_PASSWORD: guardline
+      POSTGRES_DB: guardline
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./packages/schema/db/migrations/0001_init.sql:/docker-entrypoint-initdb.d/0001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guardline -d guardline"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  auth_service:
+    build:
+      context: .
+      dockerfile: apps/mgmt/Dockerfile
+      args:
+        SERVICE_NAME: auth_service
+        PORT: 8001
+    env_file: .env.example
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin_service:
+    build:
+      context: .
+      dockerfile: apps/mgmt/Dockerfile
+      args:
+        SERVICE_NAME: admin_service
+        PORT: 8002
+    env_file: .env.example
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  payment_service:
+    build:
+      context: .
+      dockerfile: apps/mgmt/Dockerfile
+      args:
+        SERVICE_NAME: payment_service
+        PORT: 8003
+    env_file: .env.example
+    ports:
+      - "8003:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  tracking_service:
+    build:
+      context: .
+      dockerfile: apps/mgmt/Dockerfile
+      args:
+        SERVICE_NAME: tracking_service
+        PORT: 8004
+    env_file: .env.example
+    ports:
+      - "8004:8004"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  webhook_service:
+    build:
+      context: .
+      dockerfile: docker/go-service.Dockerfile
+      args:
+        SERVICE_NAME: webhook_service
+    env_file: .env.example
+    ports:
+      - "8081:8081"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  review_service:
+    build:
+      context: .
+      dockerfile: docker/go-service.Dockerfile
+      args:
+        SERVICE_NAME: review_service
+    env_file: .env.example
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  llm_service:
+    build:
+      context: .
+      dockerfile: docker/go-service.Dockerfile
+      args:
+        SERVICE_NAME: llm_service
+    env_file: .env.example
+    ports:
+      - "8083:8083"
+
+  review_workers:
+    build:
+      context: .
+      dockerfile: docker/go-service.Dockerfile
+      args:
+        SERVICE_NAME: review_workers
+    env_file: .env.example
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m
+    depends_on:
+      redis:
+        condition: service_healthy
+      llm_service:
+        condition: service_started
+
+volumes:
+  pgdata:

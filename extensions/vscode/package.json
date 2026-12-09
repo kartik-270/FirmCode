@@ -1,0 +1,36 @@
+{
+  "name": "guardline-vscode",
+  "displayName": "Guardline",
+  "description": "PR-speed security audit & self-healing diagnostics via Guardline LSP",
+  "version": "0.1.0",
+  "publisher": "guardline",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "guardline.scanChanges",
+        "title": "Guardline: Scan Changes"
+      },
+      {
+        "command": "guardline.scanWorkspace",
+        "title": "Guardline: Scan Workspace"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.7.0"
+  }
+}

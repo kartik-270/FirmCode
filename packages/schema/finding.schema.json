@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guardline.dev/schemas/finding.v1.json",
+  "title": "Guardline Normalized Finding",
+  "type": "object",
+  "required": ["id", "fingerprint", "rule_id", "tool", "severity", "confidence", "location", "message"],
+  "properties": {
+    "id": { "type": "string" },
+    "fingerprint": { "type": "string", "pattern": "^fp_" },
+    "rule_id": { "type": "string" },
+    "tool": { "type": "string", "enum": ["gitleaks", "opengrep", "osv-scanner", "trivy", "guardline-ast", "tree-sitter-slicer"] },
+    "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "category": { "type": "string" },
+    "cwe": { "type": "array", "items": { "type": "string" } },
+    "location": { "$ref": "#/$defs/location" },
+    "code_flows": { "type": "array", "items": { "$ref": "#/$defs/location" } },
+    "message": { "type": "string" },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string" },
+        "sink": { "type": "string" }
+      }
+    },
+    "fix_available": { "type": "boolean" },
+    "introduced_in": { "type": "string", "enum": ["base", "head"] },
+    "triage": {
+      "type": "object",
+      "properties": {
+        "verdict": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "by": { "type": "string", "enum": ["llm", "rule", "human"] }
+      }
+    }
+  },
+  "$defs": {
+    "location": {
+      "type": "object",
+      "required": ["path", "start_line", "end_line"],
+      "properties": {
+        "path": { "type": "string" },
+        "start_line": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

@@ -32,7 +32,8 @@ jobs:
           pip install fastapi uvicorn pydantic-settings sqlalchemy httpx PyJWT pyyaml jsonschema pytest
       - name: Run FastAPI management plane & benchmark validation tests
         run: |
-          python -m pytest apps/mgmt/tests bench/replay/test_benchmark.py -v
+          python -m pytest apps/mgmt/tests -v
+          python -m pytest bench/replay/test_benchmark.py -v
 
   web-dashboard:
     runs-on: ubuntu-latest

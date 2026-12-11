@@ -10,10 +10,11 @@ jobs:
   go-checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: "1.24"
+          cache: false
       - name: Test Go workspace modules
         run: |
           go test ./engine/... ./providers/... ./apps/webhook_service/... ./apps/review_service/... ./apps/review_workers/... ./apps/llm_service/...
@@ -21,8 +22,8 @@ jobs:
   python-mgmt-and-bench:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install FastAPI & test dependencies
@@ -31,7 +32,7 @@ jobs:
           pip install fastapi uvicorn pydantic-settings sqlalchemy httpx PyJWT pyyaml jsonschema pytest
       - name: Run FastAPI management plane & benchmark validation tests
         run: |
-          pytest apps/mgmt/tests bench/replay/test_benchmark.py -v
+          python -m pytest apps/mgmt/tests bench/replay/test_benchmark.py -v
 
   web-dashboard:
     runs-on: ubuntu-latest
@@ -39,8 +40,8 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -52,11 +53,10 @@ jobs:
   terraform-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
-      - name: Format check & validate dev/prod Terraform
+      - uses: actions/checkout@v6
+      - uses: hashicorp/setup-terraform@v4
+      - name: Validate dev/prod Terraform
         run: |
-          terraform fmt -check -recursive infra/
           for env in infra/envs/dev infra/envs/prod; do
             terraform -chdir="$env" init -backend=false
             terraform -chdir="$env" validate

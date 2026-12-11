@@ -1,1 +1,1 @@
-"""Guardline auth_service package."""
+"""FirmCode auth_service package."""

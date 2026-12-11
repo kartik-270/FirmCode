@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Guardline — PR-Speed Security Audit & Self-Healing",
-  description: "Security posture overview, findings explorer, PR drill-down, and read-only guardline.yml simulator",
+  title: "FirmCode — PR-Speed Security Audit & Self-Healing",
+  description: "Security posture overview, findings explorer, PR drill-down, and read-only firmcode.yml simulator",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

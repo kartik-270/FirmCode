@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://guardline.dev/schemas/policy.v1.json",
-  "title": "Guardline Policy (guardline.yml)",
+  "$id": "https://firmcode.dev/schemas/policy.v1.json",
+  "title": "FirmCode Policy (firmcode.yml)",
   "type": "object",
   "required": ["version"],
   "properties": {

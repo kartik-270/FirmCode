@@ -1,7 +1,7 @@
-// Package policy defines the schema for Git-managed guardline.yml policy files.
+// Package policy defines the schema for Git-managed firmcode.yml policy files.
 package policy
 
-// Policy represents the root configuration loaded from guardline.yml.
+// Policy represents the root configuration loaded from firmcode.yml.
 type Policy struct {
 	Version      int           `json:"version" yaml:"version"`
 	Scope        ScopeConfig   `json:"scope" yaml:"scope"`

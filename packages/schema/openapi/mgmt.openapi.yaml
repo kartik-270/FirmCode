@@ -1,0 +1,86 @@
+openapi: 3.1.0
+info:
+  title: FirmCode SaaS Management Plane API
+  version: 0.1.0
+  description: OpenAPI contract for auth_service, admin_service, payment_service, and tracking_service.
+paths:
+  /api/v1/auth/device:
+    post:
+      summary: Start OAuth device-code login flow for CLI/IDE
+      responses:
+        "200":
+          description: Device code and verification URI issued
+  /api/v1/auth/device/token:
+    post:
+      summary: Exchange approved device code for user-scoped JWT/API token
+      responses:
+        "200":
+          description: Access token issued
+  /api/v1/auth/me:
+    get:
+      summary: Return current user profile and tenant RBAC roles
+      responses:
+        "200":
+          description: Authenticated user context
+  /api/v1/admin/installations:
+    get:
+      summary: List connected VCS provider installations
+      responses:
+        "200":
+          description: Installation list
+  /api/v1/admin/repos:
+    get:
+      summary: List repositories registered under active tenant
+      responses:
+        "200":
+          description: Repository list
+  /api/v1/admin/repos/{repo_id}/policy:
+    get:
+      summary: Read-only snapshot of Git-managed firmcode.yml policy
+      parameters:
+        - name: repo_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current base-branch policy snapshot
+  /api/v1/admin/repos/{repo_id}/policy/dry-run:
+    post:
+      summary: Dry-run proposed firmcode.yml YAML against historical PR findings
+      parameters:
+        - name: repo_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Dry-run impact summary
+  /api/v1/billing/usage:
+    get:
+      summary: Get current tenant scan, LLM token, and fix-PR usage counters
+      responses:
+        "200":
+          description: Usage summary
+  /api/v1/billing/webhooks/stripe:
+    post:
+      summary: Receive signed Stripe subscription webhooks
+      responses:
+        "200":
+          description: Webhook acknowledged
+  /api/v1/analytics/posture:
+    get:
+      summary: Query tenant/repo posture score, MTTR, and tier latency metrics
+      responses:
+        "200":
+          description: Posture analytics
+  /api/v1/analytics/local-ingest:
+    post:
+      summary: Ingest local CLI/hook metadata and bypass telemetry (source code forbidden)
+      responses:
+        "202":
+          description: Telemetry recorded
+        "400":
+          description: Rejected because payload contained source code

@@ -1,4 +1,4 @@
-// Command guardline provides the local CLI, LSP daemon, and MCP server entrypoint.
+// Command firmcode provides the local CLI, LSP daemon, and MCP server entrypoint.
 package main
 
 import (
@@ -8,8 +8,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/guardline/guardline/engine/pkg/lsp"
-	"github.com/guardline/guardline/engine/pkg/mcp"
+	"github.com/kartik-270/FirmCode/engine/pkg/lsp"
+	"github.com/kartik-270/FirmCode/engine/pkg/mcp"
 )
 
 const (
@@ -36,7 +36,7 @@ func run(args []string) int {
 
 	switch args[0] {
 	case "version", "--version":
-		fmt.Printf("guardline %s\n", version)
+		fmt.Printf("firmcode %s\n", version)
 		return exitClean
 	case "lsp":
 		if err := lsp.NewServer().Start(ctx); err != nil && ctx.Err() == nil {
@@ -51,7 +51,7 @@ func run(args []string) int {
 		}
 		return exitClean
 	case "login", "init", "scan", "fix", "explain", "db", "policy", "hooks", "watch", "report", "doctor", "ci":
-		fmt.Printf("guardline %s: command scaffold initialized (implementation pending)\n", args[0])
+		fmt.Printf("firmcode %s: command scaffold initialized (implementation pending)\n", args[0])
 		return exitClean
 	case "help", "-h", "--help":
 		printUsage()
@@ -64,16 +64,16 @@ func run(args []string) int {
 }
 
 func printUsage() {
-	fmt.Println(`guardline - PR-speed security audit & self-healing CLI
+	fmt.Println(`firmcode - PR-speed security audit & self-healing CLI
 
 Commands:
   login       Authenticate via device-code flow
-  init        Detect stack and generate guardline.yml
+  init        Detect stack and generate firmcode.yml
   scan        Scan changed files (--changed, --staged, --since, --all, --remote)
   fix         Generate/apply verified fixes
-  explain     Explain finding via Guardline default llm_service or BYOK
-  db          Sync local advisory databases (guardline db sync)
-  policy      Lint or preview guardline.yml policy
+  explain     Explain finding via FirmCode default llm_service or BYOK
+  db          Sync local advisory databases (firmcode db sync)
+  policy      Lint or preview firmcode.yml policy
   hooks       Install pre-commit / pre-push hooks
   watch       Watch workspace and rescan on save
   report      Export findings (sarif, json, md, junit)

@@ -1,1 +1,1 @@
-"""Guardline admin_service package."""
+"""FirmCode admin_service package."""

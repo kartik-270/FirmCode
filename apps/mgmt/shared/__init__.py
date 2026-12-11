@@ -1,1 +1,1 @@
-"""Shared utilities for Guardline's FastAPI management plane services."""
+"""Shared utilities for FirmCode's FastAPI management plane services."""

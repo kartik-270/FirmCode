@@ -1,0 +1,115 @@
+openapi: 3.1.0
+info:
+  title: FirmCode Core Review Plane API
+  version: 0.1.0
+  description: OpenAPI contract for webhook_service, review_service, and llm_service.
+paths:
+  /v1/webhooks/{provider}:
+    post:
+      summary: Receive and verify signed VCS provider webhook events
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [github, gitlab, bitbucket]
+      responses:
+        "202":
+          description: Accepted and queued
+  /v1/scans:
+    post:
+      summary: Trigger a manual or remote scan
+      responses:
+        "202":
+          description: Scan accepted
+  /v1/scans/{id}:
+    get:
+      summary: Fetch scan status, tier timings, and summary counts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Scan metadata
+  /v1/scans/{id}/events:
+    get:
+      summary: Stream live scan updates over SSE
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: SSE event stream
+  /v1/repos/{id}/findings:
+    get:
+      summary: List findings for a repository scoped by branch or PR
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Findings array
+  /v1/findings/{id}/triage:
+    post:
+      summary: Dismiss, accept risk, or reopen a finding with reason
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Triage updated
+  /v1/findings/{id}/explain:
+    post:
+      summary: Generate secret-scrubbed AI explanation for a finding via llm_service
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Explanation returned
+  /v1/findings/{id}/fix:
+    post:
+      summary: Request fix generation and two-stage sandbox verification
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "202":
+          description: Fix verification queued
+  /v1/rules/manifest:
+    get:
+      summary: Return signed rule pack manifest for local CLI engines
+      responses:
+        "200":
+          description: Signed rule manifest
+  /v1/llm/profiles:
+    get:
+      summary: Return active .env-configured LLM tier profiles
+      responses:
+        "200":
+          description: Configured model profile IDs
+  /v1/llm/triage:
+    post:
+      summary: Evaluate candidate findings after secret and PII scrubbing
+      responses:
+        "200":
+          description: Structured triage verdict

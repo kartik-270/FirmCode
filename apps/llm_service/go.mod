@@ -1,5 +1,5 @@
-module github.com/guardline/guardline/apps/llm_service
+module github.com/kartik-270/FirmCode/apps/llm_service
 
 go 1.24
 
-require github.com/guardline/guardline/engine v0.0.0
+require github.com/kartik-270/FirmCode/engine v0.0.0

@@ -5,7 +5,7 @@ variable "aws_region" {
 
 variable "name_prefix" {
   type    = string
-  default = "guardline-dev"
+  default = "firmcode-dev"
 }
 
 variable "artifacts_bucket_name" {

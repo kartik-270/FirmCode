@@ -14,7 +14,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "guardline"
+      Project     = "firmcode"
       Environment = "dev"
       ManagedBy   = "terraform"
     }

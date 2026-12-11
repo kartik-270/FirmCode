@@ -1,4 +1,4 @@
-// Package finding defines Guardline's SARIF-compatible normalized finding model.
+// Package finding defines FirmCode's SARIF-compatible normalized finding model.
 package finding
 
 // Severity represents finding criticality aligned with policy gates.

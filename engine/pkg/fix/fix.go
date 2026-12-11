@@ -4,7 +4,7 @@ package fix
 import (
 	"context"
 
-	"github.com/guardline/guardline/engine/pkg/finding"
+	"github.com/kartik-270/FirmCode/engine/pkg/finding"
 )
 
 // VerificationConfidence expresses how thoroughly a generated patch was validated.

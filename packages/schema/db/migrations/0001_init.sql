@@ -1,4 +1,4 @@
--- Initial PostgreSQL schema for Guardline (mgmt.* and core.*).
+-- Initial PostgreSQL schema for FirmCode (mgmt.* and core.*).
 -- Row-Level Security (RLS) policies on tenant_id are added as services wire DB access.
 
 CREATE SCHEMA IF NOT EXISTS mgmt;

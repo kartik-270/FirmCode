@@ -1,52 +1,65 @@
-// Package main provides Guardline's multi-provider LLM abstraction with secret/PII redaction.
+// Command llm_service provides FirmCode's multi-provider LLM abstraction with secret/PII redaction.
 package main
 
 import (
-	"context"
+	"encoding/json"
 	"log"
 	"net/http"
 
-	"github.com/guardline/guardline/engine/pkg/httpx"
+	"github.com/kartik-270/FirmCode/engine/pkg/httpx"
 )
 
-// ModelProfiles holds active Bedrock or BYOK model IDs resolved from .env.
-type ModelProfiles struct {
-	DefaultProvider string `json:"default_provider"`
-	FastModel       string `json:"fast_model"`
-	DeepModel       string `json:"deep_model"`
-	PatchModel      string `json:"patch_model"`
-}
+func buildMux(svc *Service) *http.ServeMux {
+	mux := httpx.NewMux("llm_service")
+	mux.HandleFunc("GET /v1/llm/profiles", func(w http.ResponseWriter, _ *http.Request) {
+		httpx.WriteJSON(w, http.StatusOK, svc.profiles)
+	})
 
-// Provider defines the uniform LLM backend interface (Amazon Bedrock, BYOK).
-type Provider interface {
-	Name() string
-	Complete(ctx context.Context, modelID string, systemPrompt string, redactedUserPrompt string) (string, error)
-}
+	mux.HandleFunc("POST /v1/llm/triage", func(w http.ResponseWriter, r *http.Request) {
+		var req TriageRequest
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(&req); err != nil {
+			httpx.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid request payload"})
+			return
+		}
+		res, err := svc.Evaluate(r.Context(), req)
+		if err != nil {
+			httpx.WriteJSON(w, http.StatusBadGateway, map[string]string{"error": err.Error()})
+			return
+		}
+		httpx.WriteJSON(w, http.StatusOK, res)
+	})
 
-func loadModelProfiles() ModelProfiles {
-	return ModelProfiles{
-		DefaultProvider: httpx.EnvOr("LLM_DEFAULT_PROVIDER", "bedrock"),
-		FastModel:       httpx.EnvOr("LLM_FAST_MODEL", ""),
-		DeepModel:       httpx.EnvOr("LLM_DEEP_MODEL", ""),
-		PatchModel:      httpx.EnvOr("LLM_PATCH_MODEL", ""),
-	}
+	mux.HandleFunc("POST /v1/findings/{id}/explain", func(w http.ResponseWriter, r *http.Request) {
+		var req TriageRequest
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(&req); err != nil {
+			httpx.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid request payload"})
+			return
+		}
+		req.FindingID = r.PathValue("id")
+		if req.Tier == "" {
+			req.Tier = "deep"
+		}
+		res, err := svc.Evaluate(r.Context(), req)
+		if err != nil {
+			httpx.WriteJSON(w, http.StatusBadGateway, map[string]string{"error": err.Error()})
+			return
+		}
+		httpx.WriteJSON(w, http.StatusOK, res)
+	})
+
+	return mux
 }
 
 func main() {
 	profiles := loadModelProfiles()
-	mux := httpx.NewMux("llm_service")
-	mux.HandleFunc("GET /v1/llm/profiles", func(w http.ResponseWriter, _ *http.Request) {
-		httpx.WriteJSON(w, http.StatusOK, profiles)
-	})
-	mux.HandleFunc("POST /v1/findings/{id}/explain", func(w http.ResponseWriter, r *http.Request) {
-		httpx.WriteJSON(w, http.StatusNotImplemented, map[string]string{
-			"status":     "not_implemented",
-			"finding_id": r.PathValue("id"),
-		})
-	})
+	providers := map[string]Provider{
+		"bedrock": &BedrockProvider{Region: httpx.EnvOr("AWS_REGION", "us-east-1")},
+		"byok":    &BYOKProvider{},
+	}
+	svc := NewService(profiles, providers)
 
 	addr := ":" + httpx.EnvOr("LLM_SERVICE_PORT", "8083")
-	if err := httpx.Serve("llm_service", addr, mux); err != nil {
+	if err := httpx.Serve("llm_service", addr, buildMux(svc)); err != nil {
 		log.Fatal(err)
 	}
 }

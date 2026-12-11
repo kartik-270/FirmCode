@@ -12,12 +12,12 @@ variable "security_group_id" {
 
 variable "db_name" {
   type    = string
-  default = "guardline"
+  default = "firmcode"
 }
 
 variable "master_username" {
   type    = string
-  default = "guardline"
+  default = "firmcode"
 }
 
 variable "master_password" {

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  go-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Test Go workspace modules
+        run: |
+          go test ./engine/... ./providers/... ./apps/webhook_service/... ./apps/review_service/... ./apps/review_workers/... ./apps/llm_service/...
+
+  python-mgmt-and-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FastAPI & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn pydantic-settings sqlalchemy httpx PyJWT pyyaml jsonschema pytest
+      - name: Run FastAPI management plane & benchmark validation tests
+        run: |
+          pytest apps/mgmt/tests bench/replay/test_benchmark.py -v
+
+  web-dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  terraform-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Format check & validate dev/prod Terraform
+        run: |
+          terraform fmt -check -recursive infra/
+          for env in infra/envs/dev infra/envs/prod; do
+            terraform -chdir="$env" init -backend=false
+            terraform -chdir="$env" validate
+          done

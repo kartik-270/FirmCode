@@ -4,8 +4,8 @@ package runners
 import (
 	"context"
 
-	"github.com/guardline/guardline/engine/pkg/finding"
-	"github.com/guardline/guardline/engine/pkg/planner"
+	"github.com/kartik-270/FirmCode/engine/pkg/finding"
+	"github.com/kartik-270/FirmCode/engine/pkg/planner"
 )
 
 // Tier identifies the analysis tier an engine executes within.

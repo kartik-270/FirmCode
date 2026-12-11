@@ -1,6 +1,6 @@
 /**
- * Guardline VS Code extension entrypoint.
- * Phase 5 will wire vscode-languageclient to `guardline lsp` and post-AI-edit detection.
+ * FirmCode VS Code extension entrypoint.
+ * Phase 5 will wire vscode-languageclient to `firmcode lsp` and post-AI-edit detection.
  */
 export function activate(): void {
   // Language client initialization will attach here in Phase 5.

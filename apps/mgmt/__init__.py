@@ -1,1 +1,1 @@
-"""Guardline FastAPI management plane."""
+"""FirmCode FastAPI management plane."""

@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://guardline.dev/schemas/finding.v1.json",
-  "title": "Guardline Normalized Finding",
+  "$id": "https://firmcode.dev/schemas/finding.v1.json",
+  "title": "FirmCode Normalized Finding",
   "type": "object",
   "required": ["id", "fingerprint", "rule_id", "tool", "severity", "confidence", "location", "message"],
   "properties": {
     "id": { "type": "string" },
     "fingerprint": { "type": "string", "pattern": "^fp_" },
     "rule_id": { "type": "string" },
-    "tool": { "type": "string", "enum": ["gitleaks", "opengrep", "osv-scanner", "trivy", "guardline-ast", "tree-sitter-slicer"] },
+    "tool": { "type": "string", "enum": ["gitleaks", "opengrep", "osv-scanner", "trivy", "firmcode-ast", "tree-sitter-slicer"] },
     "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
     "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
     "category": { "type": "string" },

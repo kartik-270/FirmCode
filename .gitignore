@@ -48,5 +48,5 @@ build/
 *.tfvars
 !*.tfvars.example
 
-# Guardline local cache
-.guardline-cache/
+# FirmCode local cache
+.firmcode-cache/

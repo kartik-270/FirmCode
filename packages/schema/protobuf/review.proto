@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package firmcode.review.v1;
+
+option go_package = "github.com/kartik-270/FirmCode/packages/schema/protobuf/reviewv1;reviewv1";
+
+message ReviewJob {
+  string scan_id = 1;
+  string tenant_id = 2;
+  string repo_id = 3;
+  int32 pr_number = 4;
+  string base_sha = 5;
+  string head_sha = 6;
+  string trigger = 7;
+  string tier = 8;
+  int32 shard = 9;
+  repeated string paths = 10;
+  string policy_hash = 11;
+}
+
+message ReviewCancel {
+  string tenant_id = 1;
+  string repo_id = 2;
+  int32 pr_number = 3;
+  string superseded_head_sha = 4;
+  string reason = 5;
+}
+
+message Location {
+  string path = 1;
+  int32 start_line = 2;
+  int32 end_line = 3;
+}
+
+message NormalizedFinding {
+  string id = 1;
+  string fingerprint = 2;
+  string rule_id = 3;
+  string tool = 4;
+  string severity = 5;
+  string confidence = 6;
+  string category = 7;
+  repeated string cwe = 8;
+  Location location = 9;
+  repeated Location code_flows = 10;
+  string message = 11;
+  bool fix_available = 12;
+  string introduced_in = 13;
+}
+
+message LLMExplainRequest {
+  string tenant_id = 1;
+  string finding_id = 2;
+  string rule_id = 3;
+  string redacted_snippet = 4;
+  string provider = 5; // managed | byok
+}
+
+message LLMTriageVerdict {
+  string verdict = 1; // true_positive | false_positive | needs_review
+  string exploitability = 2;
+  double confidence = 3;
+  string reasoning = 4;
+  string model_id = 5;
+}

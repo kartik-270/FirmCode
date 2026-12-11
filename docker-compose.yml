@@ -2,16 +2,16 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: guardline
-      POSTGRES_PASSWORD: guardline
-      POSTGRES_DB: guardline
+      POSTGRES_USER: firmcode
+      POSTGRES_PASSWORD: firmcode
+      POSTGRES_DB: firmcode
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./packages/schema/db/migrations/0001_init.sql:/docker-entrypoint-initdb.d/0001_init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U guardline -d guardline"]
+      test: ["CMD-SHELL", "pg_isready -U firmcode -d firmcode"]
       interval: 5s
       timeout: 3s
       retries: 5

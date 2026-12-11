@@ -1,4 +1,4 @@
-// Package lsp implements the Guardline Language Server Protocol daemon for IDEs.
+// Package lsp implements the FirmCode Language Server Protocol daemon for IDEs.
 package lsp
 
 import "context"
@@ -6,7 +6,7 @@ import "context"
 // Server exposes diagnostics and quick fixes over LSP stdio/sockets.
 type Server struct{}
 
-// NewServer creates a new Guardline LSP server instance.
+// NewServer creates a new FirmCode LSP server instance.
 func NewServer() *Server {
 	return &Server{}
 }

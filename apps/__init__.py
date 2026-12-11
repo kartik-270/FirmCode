@@ -1,1 +1,1 @@
-"""Guardline applications package."""
+"""FirmCode applications package."""

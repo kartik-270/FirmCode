@@ -4,7 +4,7 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.1.0"
 }
 
-group = "dev.guardline"
+group = "dev.firmcode"
 version = "0.1.0"
 
 repositories {

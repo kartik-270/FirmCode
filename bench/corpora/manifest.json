@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "clean_files": [
+    "python_app/app_clean.py",
+    "ts_app/handler_clean.ts"
+  ],
+  "expected_findings": [
+    {
+      "id": "fnd_bench_py_aws_key",
+      "fingerprint": "fp_bench_py_aws_key",
+      "rule_id": "firmcode.secrets.aws-access-key",
+      "tool": "gitleaks",
+      "severity": "critical",
+      "confidence": "high",
+      "category": "secrets",
+      "cwe": ["CWE-798"],
+      "location": { "path": "python_app/app_vuln.py", "start_line": 7, "end_line": 7 },
+      "message": "Hardcoded AWS access key literal detected",
+      "fix_available": true,
+      "introduced_in": "head"
+    },
+    {
+      "id": "fnd_bench_py_sqli",
+      "fingerprint": "fp_bench_py_sqli",
+      "rule_id": "firmcode.py.sql-injection",
+      "tool": "opengrep",
+      "severity": "high",
+      "confidence": "high",
+      "category": "injection",
+      "cwe": ["CWE-89"],
+      "location": { "path": "python_app/app_vuln.py", "start_line": 12, "end_line": 13 },
+      "message": "Formatted user input passed to cursor.execute",
+      "evidence": { "source": "user_id", "sink": "cursor.execute" },
+      "fix_available": false,
+      "introduced_in": "head"
+    },
+    {
+      "id": "fnd_bench_py_yaml",
+      "fingerprint": "fp_bench_py_yaml",
+      "rule_id": "firmcode.py.unsafe-yaml-load",
+      "tool": "firmcode-ast",
+      "severity": "high",
+      "confidence": "high",
+      "category": "deserialization",
+      "cwe": ["CWE-502"],
+      "location": { "path": "python_app/app_vuln.py", "start_line": 17, "end_line": 17 },
+      "message": "Unsafe yaml.load call without SafeLoader",
+      "fix_available": true,
+      "introduced_in": "head"
+    },
+    {
+      "id": "fnd_bench_py_tls",
+      "fingerprint": "fp_bench_py_tls",
+      "rule_id": "firmcode.py.requests-verify-false",
+      "tool": "firmcode-ast",
+      "severity": "high",
+      "confidence": "high",
+      "category": "crypto",
+      "cwe": ["CWE-295"],
+      "location": { "path": "python_app/app_vuln.py", "start_line": 21, "end_line": 21 },
+      "message": "TLS certificate verification disabled via verify=False",
+      "fix_available": true,
+      "introduced_in": "head"
+    },
+    {
+      "id": "fnd_bench_ts_cors",
+      "fingerprint": "fp_bench_ts_cors",
+      "rule_id": "firmcode.ts.wildcard-cors",
+      "tool": "firmcode-ast",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "misconfiguration",
+      "cwe": ["CWE-942"],
+      "location": { "path": "ts_app/handler_vuln.ts", "start_line": 5, "end_line": 5 },
+      "message": "Wildcard Access-Control-Allow-Origin header detected",
+      "fix_available": false,
+      "introduced_in": "head"
+    },
+    {
+      "id": "fnd_bench_ts_eval",
+      "fingerprint": "fp_bench_ts_eval",
+      "rule_id": "firmcode.ts.eval-execution",
+      "tool": "opengrep",
+      "severity": "high",
+      "confidence": "high",
+      "category": "injection",
+      "cwe": ["CWE-95"],
+      "location": { "path": "ts_app/handler_vuln.ts", "start_line": 11, "end_line": 11 },
+      "message": "Dynamic code execution via eval()",
+      "fix_available": false,
+      "introduced_in": "head"
+    }
+  ]
+}

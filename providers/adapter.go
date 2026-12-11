@@ -34,7 +34,7 @@ type NormalizedEvent struct {
 	AuthorRole     string
 }
 
-// ProviderAdapter connects Guardline to GitHub, GitLab, or Bitbucket.
+// ProviderAdapter connects FirmCode to GitHub, GitLab, or Bitbucket.
 type ProviderAdapter interface {
 	Authenticate(ctx context.Context, installationID string, repoFullName string, permissions []string) (ScopedToken, error)
 	FetchDiff(ctx context.Context, tok ScopedToken, repoFullName, baseSHA, headSHA string) (Diff, error)

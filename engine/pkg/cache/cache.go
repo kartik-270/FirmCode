@@ -4,7 +4,7 @@ package cache
 import (
 	"context"
 
-	"github.com/guardline/guardline/engine/pkg/finding"
+	"github.com/kartik-270/FirmCode/engine/pkg/finding"
 )
 
 // Key uniquely identifies cached findings without cross-tenant or cross-config leakage.

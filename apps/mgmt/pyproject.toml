@@ -1,7 +1,7 @@
 [project]
-name = "guardline-mgmt"
+name = "firmcode-mgmt"
 version = "0.1.0"
-description = "Guardline SaaS Management Plane (auth, admin, payment, tracking)"
+description = "FirmCode SaaS Management Plane (auth, admin, payment, tracking)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.0",

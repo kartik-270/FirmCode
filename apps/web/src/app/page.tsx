@@ -4,7 +4,7 @@ export default function Home() {
       <main className="flex w-full max-w-4xl flex-col gap-8">
         <header className="flex flex-col gap-3">
           <span className="w-fit rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-            Next.js 16.5 • Guardline Dashboard
+            Next.js 16.5 • FirmCode Dashboard
           </span>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             PR-Speed Security Audit &amp; Self-Healing
@@ -13,7 +13,7 @@ export default function Home() {
             Unified security loop across local CLI/IDE, GitHub PR checks, and production posture.
             Policy changes are strictly Git-managed via{" "}
             <code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-sm text-zinc-200">
-              guardline.yml
+              firmcode.yml
             </code>
             .
           </p>

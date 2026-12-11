@@ -4,7 +4,7 @@ package slicer
 import (
 	"context"
 
-	"github.com/guardline/guardline/engine/pkg/finding"
+	"github.com/kartik-270/FirmCode/engine/pkg/finding"
 )
 
 // CodeSlice represents a minimal, cross-file call-graph extract passed to llm_service.

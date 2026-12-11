@@ -11,10 +11,10 @@ var ToolNames = []string{
 	"get_policy",
 }
 
-// Server serves Guardline MCP tools over stdio.
+// Server serves FirmCode MCP tools over stdio.
 type Server struct{}
 
-// NewServer creates a new Guardline MCP server instance.
+// NewServer creates a new FirmCode MCP server instance.
 func NewServer() *Server {
 	return &Server{}
 }

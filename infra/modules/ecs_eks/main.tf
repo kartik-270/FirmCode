@@ -23,7 +23,7 @@ resource "aws_ecs_cluster" "this" {
 }
 
 resource "aws_cloudwatch_log_group" "services" {
-  name              = "/guardline/${var.name_prefix}"
+  name              = "/firmcode/${var.name_prefix}"
   retention_in_days = 7
 }
 

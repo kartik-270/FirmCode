@@ -1,6 +1,6 @@
 variable "name_prefix" {
   type        = string
-  description = "Resource name prefix (e.g. guardline-dev)."
+  description = "Resource name prefix (e.g. firmcode-dev)."
 }
 
 variable "vpc_cidr" {

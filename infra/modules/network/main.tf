@@ -103,7 +103,7 @@ resource "aws_route_table_association" "private" {
 
 resource "aws_security_group" "app" {
   name        = "${var.name_prefix}-app-sg"
-  description = "Guardline application host/container security group"
+  description = "FirmCode application host/container security group"
   vpc_id      = aws_vpc.this.id
 
   ingress {
@@ -148,7 +148,7 @@ resource "aws_security_group" "app" {
 
 resource "aws_security_group" "db" {
   name        = "${var.name_prefix}-db-sg"
-  description = "PostgreSQL access strictly from Guardline app security group"
+  description = "PostgreSQL access strictly from FirmCode app security group"
   vpc_id      = aws_vpc.this.id
 
   ingress {

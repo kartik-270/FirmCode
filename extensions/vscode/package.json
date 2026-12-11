@@ -1,9 +1,9 @@
 {
-  "name": "guardline-vscode",
-  "displayName": "Guardline",
-  "description": "PR-speed security audit & self-healing diagnostics via Guardline LSP",
+  "name": "firmcode-vscode",
+  "displayName": "FirmCode",
+  "description": "PR-speed security audit & self-healing diagnostics via FirmCode LSP",
   "version": "0.1.0",
-  "publisher": "guardline",
+  "publisher": "firmcode",
   "engines": {
     "vscode": "^1.93.0"
   },
@@ -12,12 +12,12 @@
   "contributes": {
     "commands": [
       {
-        "command": "guardline.scanChanges",
-        "title": "Guardline: Scan Changes"
+        "command": "firmcode.scanChanges",
+        "title": "FirmCode: Scan Changes"
       },
       {
-        "command": "guardline.scanWorkspace",
-        "title": "Guardline: Scan Workspace"
+        "command": "firmcode.scanWorkspace",
+        "title": "FirmCode: Scan Workspace"
       }
     ]
   },

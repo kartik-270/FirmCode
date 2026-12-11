@@ -6,7 +6,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/guardline/guardline/providers"
+	"github.com/kartik-270/FirmCode/providers"
 )
 
 var errNotImplemented = errors.New("github adapter method not implemented yet")
